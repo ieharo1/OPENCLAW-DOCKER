@@ -141,10 +141,13 @@ curl -X POST http://localhost:8000/chat \
 Para auto-reload en desarrollo:
 
 1. En `.env` cambia `DEBUG=true`
-1. Levanta con volumen de código:
+1. Agrega este volumen en `docker-compose.yml`:
 
 ```bash
-docker compose up --build
+services:
+  openclaw:
+    volumes:
+      - ./app:/app/app
 ```
 
 ---
